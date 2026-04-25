@@ -1,0 +1,58 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment variables (CRITICAL - you're missing this!)
+.env
+.env.local
+.env.production
+.env.development
+.env.*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS generated files
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+desktop.ini
+
+# Build outputs
+build
+dist-ssr
+*.tsbuildinfo
+
+# Testing
+coverage
+*.test.html
+*.test.js.map
+
+# Misc
+.cache
+.parcel-cache
+.next
+out
+.nuxt
+
+# Vite specific
+vite.config.js.timestamp-*
