@@ -174,10 +174,10 @@ function LearnMore() {
 
         {/* Footer */}
         <div className="text-center py-8 mt-8 border-t border-white/10">
-          <p className="text-sm text-white/60">
+          <p className="text-xs sm:text-sm text-white/60">
             WattsUp - Making EV charging accessible for everyone
           </p>
-          <p className="text-xs text-white/60 mt-2">
+          <p className="text-xs sm:text-sm text-white/60 mt-2">
             © {currentYear} WattsUp. All rights reserved.
           </p>
         </div>

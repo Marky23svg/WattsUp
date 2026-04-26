@@ -99,7 +99,7 @@ function Welcome() {
 
                     {/* Right Column - Feature Cards */}
                     <div>
-                        <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+                        <div className="bg-white/10 rounded-2xl p-8 border border-white/20">
 
                             {/* Feature 1 */}
                             <div className="flex items-start gap-4 mb-7 p-4 bg-white/5 rounded-xl transition-all duration-300 hover:bg-white/10">
@@ -168,7 +168,7 @@ function Welcome() {
 
             {/* Footer */}
             <div className="sm:absolute bottom-0 left-0 right-0 text-center py-5 border-t border-white/10 backdrop-blur-md">
-                <p className="m-0 text-xs sm:text-sm text-white/70">
+                <p className="mx-10 sm:mx-0 text-xs sm:text-sm text-white/70">
                     WattsUp - Making EV charging accessible for everyone. Made by Mark Justin Canuel
                 </p>
             </div>

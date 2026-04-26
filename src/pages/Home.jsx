@@ -9,10 +9,11 @@ import { PiLightningFill } from "react-icons/pi";
 import { BiCurrentLocation, BiNavigation } from "react-icons/bi";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { GiPathDistance } from "react-icons/gi";
-// ==================== FEATURE 2: STATION AMENITIES ICONS ====================
+
+// FEATURE 2: STATION AMENITIES ICONS 
 import { FaClock, FaParking, FaShieldAlt, FaWifi, FaCoffee, FaToilet, FaStore } from "react-icons/fa";
 
-// ==================== FEATURE 10: OFFLINE CACHE HOOK ====================
+// FEATURE 10: OFFLINE CACHE HOOK 
 import { useOfflineCache } from '../hooks/useOfflineCache';
 
 // Fix Leaflet default icon issues
@@ -61,7 +62,7 @@ function FlyToLocation({ location }) {
 const OPENCHARGE_API_KEY = import.meta.env.VITE_OPENCHARGE_API_KEY
 
 function Home() {
-  // ==================== STATE VARIABLES ====================
+  // STATE VARIABLES 
   const [location, setLocation] = useState(null)
   const [message, setMessage] = useState('')
   const [stations, setStations] = useState([])
@@ -71,11 +72,11 @@ function Home() {
   //For buttons
   const navigate = useNavigate();
 
-  // ==================== FEATURE 10: OFFLINE MODE STATE ====================
+  // FEATURE 10: OFFLINE MODE STATE 
   const { isOnline, saveToCache, loadFromCache, getLastLocation } = useOfflineCache();
   const [isOfflineMode, setIsOfflineMode] = useState(false);
 
-  // ==================== FEATURE 2: STATION AMENITIES DATA ====================
+  // FEATURE 2: STATION AMENITIES DATA 
   // Function to get amenities based on station data
   const getStationAmenities = (station) => {
     const amenities = [];
@@ -99,7 +100,7 @@ function Home() {
     return amenities;
   };
 
-  // ==================== FEATURE 10: LOAD CACHED DATA ON MOUNT ====================
+  // FEATURE 10: LOAD CACHED DATA ON MOUNT 
   useEffect(() => {
     // Try to load cached data when app starts
     if (!isOnline) {
@@ -116,7 +117,7 @@ function Home() {
     }
   }, []);
 
-  // ==================== FEATURE 1: GET USER LOCATION (UPDATED WITH OFFLINE SUPPORT) ====================
+  // FEATURE 1: GET USER LOCATION (UPDATED WITH OFFLINE SUPPORT) 
   const getLocation = () => {
     if (navigator.geolocation && isOnline) {
       setMessage('Getting your location...')
@@ -172,7 +173,7 @@ function Home() {
     }
   }
 
-  // ==================== FETCH NEARBY STATIONS FROM API ====================
+  // FETCH NEARBY STATIONS FROM API 
   const fetchNearbyStations = async (lat, lng) => {
     setLoading(true)
     try {
@@ -185,7 +186,7 @@ function Home() {
       const publicStations = data.filter(station => station.UsageTypeID === 1)
       setStations(publicStations)
       
-      // ==================== FEATURE 10: SAVE TO CACHE FOR OFFLINE USE ====================
+      // FEATURE 10: SAVE TO CACHE FOR OFFLINE USE 
       saveToCache(publicStations, { lat, lng })
       
       if (publicStations.length === 0) {
@@ -196,7 +197,7 @@ function Home() {
     } catch (error) {
       console.error('Error fetching stations:', error)
       
-      // ==================== FEATURE 10: USE CACHED DATA WHEN OFFLINE ====================
+      // FEATURE 10: USE CACHED DATA WHEN OFFLINE 
       if (!isOnline) {
         const cached = loadFromCache()
         if (cached && cached.stations) {
@@ -214,7 +215,7 @@ function Home() {
     }
   }
 
-  // ==================== CALCULATE DISTANCE BETWEEN TWO POINTS ====================
+  // CALCULATE DISTANCE BETWEEN TWO POINTS 
   const getDistance = (lat1, lng1, lat2, lng2) => {
     const R = 6371
     const dLat = (lat2 - lat1) * Math.PI / 180
@@ -226,7 +227,7 @@ function Home() {
     return R * c
   }
 
-  // ==================== GET DIRECTIONS USING GOOGLE MAPS ====================
+  // GET DIRECTIONS USING GOOGLE MAPS 
   const getDirections = (station) => {
     if (!location) {
       setMessage('Please find your location first')
@@ -239,7 +240,7 @@ function Home() {
     window.open(directionsUrl, '_blank')
   }
 
-  // ==================== GET STATIONS SORTED BY DISTANCE ====================
+  // GET STATIONS SORTED BY DISTANCE 
   const getSortedStations = () => {
     if (!location) return stations
     return [...stations].sort((a, b) => {
@@ -252,7 +253,7 @@ function Home() {
   return (
     <div className="h-screen bg-gradient-to-br from-[#2c3e50] to-[#2ecc71] flex flex-col overflow-hidden">
       
-      {/* ==================== HEADER SECTION ==================== */}
+      {/* HEADER SECTION */}
       <div className="bg-[#2c3e50]/50 backdrop-blur-sm border-b border-white/10 text-white p-4 flex justify-between items-center flex-wrap gap-3 shadow-lg flex-shrink-0">
         <div className="flex items-center gap-3">
           <div className="bg-white/10 p-2 rounded-full">
@@ -282,7 +283,7 @@ function Home() {
         
       </div>
 
-      {/* ==================== FEATURE 10: OFFLINE MODE INDICATOR ==================== */}
+      {/* FEATURE 10: OFFLINE MODE INDICATOR  */}
       {!isOnline && (
         <div className="bg-red-700 text-white p-2 text-center text-xs flex items-center justify-center gap-2 flex-shrink-0">
            You're offline. Showing cached stations from your last search.
@@ -295,14 +296,14 @@ function Home() {
         </div>
       )}
 
-      {/* ==================== MESSAGE BAR ==================== */}
+      {/*  MESSAGE BAR  */}
       {message && (
         <div className="p-3 text-center flex-shrink-0 bg-white/10 backdrop-blur-sm text-white">
           <p className="text-sm">{message}</p>
         </div>
       )}
 
-      {/* ==================== LOADING INDICATOR ==================== */}
+      {/*  LOADING INDICATOR  */}
       {loading && (
         <div className="bg-blue-500/30 text-white p-3 text-center flex-shrink-0">
           <p className="text-sm flex items-center justify-center gap-2">
@@ -311,11 +312,11 @@ function Home() {
         </div>
       )}
 
-      {/* ==================== MAIN CONTENT - MAP AND STATIONS LIST ==================== */}
+      {/*  MAIN CONTENT - MAP AND STATIONS LIST  */}
       <div className="flex-1 flex flex-col md:flex-row p-4 gap-4 min-h-0">
         
-        {/* ==================== MAP SECTION ==================== */}
-        <div className="flex-1 rounded-2xl overflow-hidden shadow-xl min-h-[300px] md:min-h-0">
+        {/*  MAP SECTION  */}
+        <div className="flex-1 rounded-2xl overflow-hidden border border-white/30 shadow-xl min-h-[300px] md:min-h-0">
           {location ? (
             <MapContainer
               center={[location.lat, location.lng]}
@@ -353,7 +354,7 @@ function Home() {
                     click: () => setSelectedStation(station)
                   }}
                 >
-                  {/* ==================== FEATURE 2: AMENITIES IN POPUP ==================== */}
+                  {/*  FEATURE 2: AMENITIES IN POPUP  */}
                   <Popup>
                     <div className="min-w-[300px] ">
                       <strong className="text-[#2c3e50] block mb-2">{station.AddressInfo.Title}</strong>
@@ -387,7 +388,7 @@ function Home() {
               ))}
             </MapContainer>
           ) : (
-            <div className="h-full flex flex-col items-center justify-center bg-white/10 backdrop-blur-sm text-center p-5">
+            <div className="h-full flex flex-col items-center justify-center bg-white/10  text-center p-5">
               <div className="bg-white/15 p-6 rounded-full mb-4">
                 <FaMap className="text-white text-5xl" />
               </div>
@@ -399,8 +400,8 @@ function Home() {
           )}
         </div>
 
-        {/* ==================== STATIONS LIST SECTION - ONLY THIS SCROLLS ==================== */}
-        <div className="flex-1 bg-white/10 backdrop-blur-sm rounded-2xl shadow-xl flex flex-col min-h-[300px] md:min-h-0">
+        {/*  STATIONS LIST SECTION - ONLY THIS SCROLLS  */}
+        <div className="flex-1 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl shadow-xl flex flex-col min-h-[300px] md:min-h-0">
           
           {/* List Header */}
           <div className="p-4 pb-3 border-b border-white/20 flex-shrink-0">
@@ -476,7 +477,7 @@ function Home() {
                         </p>
                       )}
                       
-                      {/* ==================== FEATURE 2: STATION AMENITIES BADGES ==================== */}
+                      {/*  FEATURE 2: STATION AMENITIES BADGES  */}
                       <div className="flex flex-wrap gap-2 mt-2">
                         {amenities.map((amenity, idx) => (
                           <div key={idx} className="flex items-center gap-1 bg-white/10 px-2 py-1 rounded-full">
